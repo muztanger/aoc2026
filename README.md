@@ -7,5 +7,20 @@ Back to the olden days
 
 # Times
 
-Day1: 0.0s
-Day2: 3.1s
+## Progress
+
+| Day | Finished      | Execution time |
+|-----|---------------|----------------|
+| 1   | :star: :star: | 1 ms |
+| 2   | :star: :star: | 3058 ms |
+| 3   | | |
+| 4   | | |
+| 5   | | |
+| 6   | | |
+| 7   | | |
+| 8   | | |
+| 9   | | |
+| 10  | | |
+| 11  | | |
+| 12  | | |
+
