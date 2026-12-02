@@ -6,7 +6,6 @@ p2 = 0
 for line in D.splitlines():
     program = line.strip()
     break
-#program = "vrvbvg"
 
 colors = "roygbv"
 steps = {}
@@ -28,17 +27,16 @@ a = 'r'
 for c in program:
     p1 += steps[(a, c)]
     a = c
-counts = Counter(program)
-q = deque([(0, 0, 'r', counts)])
-tot_jumps = counts.total()
-max_mem = defaultdict(int)
+
+q = deque([(0, 0, 'r', Counter(program))])
+mem = defaultdict(int)
 while len(q) > 0:
     (total, jumps, current, counts) = q.popleft()
 
-    if max_mem[jumps] > total:
+    if mem[jumps] > total:
         continue
 
-    max_mem[jumps] = max(max_mem[jumps], total)
+    mem[jumps] = max(mem[jumps], total)
 
     if counts.total() == 0:
         continue
@@ -50,7 +48,7 @@ while len(q) > 0:
             q.append((total + steps[(current, c)], jumps + 1, c, new_counts))
 
 
-p2 = sorted(max_mem.values())[-1]
+p2 = max(mem.values())
 
 print(p1)
 print(p2)
