@@ -1,8 +1,14 @@
 import sys
+import time
+
 from collections import defaultdict, Counter, deque
 D = sys.stdin.read()
 p1 = 0
 p2 = 0
+
+
+start = time.time()
+
 for line in D.splitlines():
     program = line.strip()
     break
@@ -50,6 +56,11 @@ while len(q) > 0:
 
 p2 = max(mem.values())
 
+end = time.time()
+
 print(p1)
 print(p2)
 
+print()
+print("Time Consumed")
+print("% s seconds" % (end - start))
