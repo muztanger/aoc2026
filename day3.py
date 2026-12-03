@@ -1,6 +1,7 @@
 import sys
 import math
 from collections import defaultdict, Counter
+from operator import attrgetter
 D = sys.stdin.read()
 problem1 = 0
 problem2 = 0
@@ -45,7 +46,6 @@ class Pos:
             return True
         return False
 
-
 T = set()
 y = 0
 for line in D.splitlines():
@@ -58,27 +58,53 @@ for line in D.splitlines():
     y += 1
 
 keys = set()
-for q1 in T:
-    for q2 in T:
-        if q1.y != q2.y:
+for p1 in T:
+    for p2 in T:
+        if p1.y != p2.y:
             continue
 
-        if q1 == q2:
+        if p1 == p2:
             continue
 
-        dx = abs(q2 - q1).x
+        dx = abs(p2 - p1).x
 
-        r1 = q1 + Pos(0, dx) 
-        r2 = q2 + Pos(0, dx)
+        r1 = p1 + Pos(0, dx) 
+        r2 = p2 + Pos(0, dx)
         if r1 in T and r2 in T:
-            key = ",".join(str(x) for x in sorted([q1, q2, r1, r2]))
+            key = ",".join(str(x) for x in sorted([p1, p2, r1, r2]))
             if key in keys:
                 continue
             keys.add(key)
 
-            print(q1, q2, r1, r2)
+            #print(p1, p2, r1, r2)
             problem1 += 1
 
+
+keys = set()
+for p1 in T:
+    for p2 in T:
+        if p1 == p2:
+            continue
+
+        dp = (p2 - p1).switch()
+
+        r1 = p1 + Pos(-dp.x, dp.y)
+        r2 = p2 + Pos(-dp.x, dp.y) 
+        if r1 in T and r2 in T:
+
+            s = sorted([p1, p2, r1, r2], key=attrgetter('y'))
+            s = sorted(s, key=attrgetter('x'))
+            key = ",".join(str(x) for x in s)
+            #print("key", key)
+            if key in keys:
+                continue
+            keys.add(key)
+
+            #print("found", p1, p2, r1, r2)
+            problem2 += 1
+
+print(keys)
 print(problem1)
-#print(p2)
+# 4188: That's not the right answer; your answer is too high.
+print(problem2)
 
