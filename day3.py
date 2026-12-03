@@ -1,8 +1,9 @@
 import sys
+import math
 from collections import defaultdict, Counter
 D = sys.stdin.read()
-p1 = 0
-p2 = 0
+problem1 = 0
+problem2 = 0
 
 class Pos:
 
@@ -17,9 +18,35 @@ class Pos:
         return Pos(self.x - other.x, self.y - other.y)
 
     def __abs__(self):
-        return Pos(abs(self.x
+        return Pos(abs(self.x), abs(self.y))
 
-T = []
+    def switch(self):
+        return Pos(self.y, self.x)
+
+    def manhattan(self, other):
+        return abs(self.x - other.x) + abs(self.y - other.y)
+
+    def dist(self, other):
+        return math.dist([self.x, self.y], [other.x, other.y])
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+    def __eq__(self, other):
+        return self.x == other.x and self.y == other.y
+
+    def __hash__(self):
+        return hash(str(self))
+
+    def __lt__(self, other):
+        if self.x < other.x:
+            return True
+        if self.y < other.y:
+            return True
+        return False
+
+
+T = set()
 y = 0
 for line in D.splitlines():
     if not line:
@@ -27,28 +54,31 @@ for line in D.splitlines():
 
     for x, c in enumerate(line.strip()):
         if c == '#':
-            T.append((x, y))
+            T.add(Pos(x, y))
     y += 1
 
-for i in range(0, len(T)):
-    for j in range(i + 1, len(T)):
-        if T[i][1] != T[j][1]:
-            # not the same row
+keys = set()
+for q1 in T:
+    for q2 in T:
+        if q1.y != q2.y:
             continue
 
-        dx = T[j][0] - T[i][0]
-        for k in range(j + 1, len(T)):
-            for l in range(k + 1, len(T)):
-                if T[k][1] - T[i][1] != dx:
-                    # not square
-                    continue
+        if q1 == q2:
+            continue
 
-                if T[i][1] == T[j][1] and T[i][0] == T[k][0] and T[j][0] == T[l][0] and T[k][1] == T[l][1]:
-                    p1 += 1
-                    print((T[i], T[j], T[k], T[l]))
+        dx = abs(q2 - q1).x
 
+        r1 = q1 + Pos(0, dx) 
+        r2 = q2 + Pos(0, dx)
+        if r1 in T and r2 in T:
+            key = ",".join(str(x) for x in sorted([q1, q2, r1, r2]))
+            if key in keys:
+                continue
+            keys.add(key)
 
+            print(q1, q2, r1, r2)
+            problem1 += 1
 
-print(p1)
+print(problem1)
 #print(p2)
 
