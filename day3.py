@@ -76,7 +76,6 @@ for p1 in T:
                 continue
             keys.add(key)
 
-            #print(p1, p2, r1, r2)
             problem1 += 1
 
 
@@ -86,25 +85,23 @@ for p1 in T:
         if p1 == p2:
             continue
 
-        dp = (p2 - p1).switch()
+        dp = (p2 - p1)
+        dp = Pos(-dp.y, dp.x)
 
-        r1 = p1 + Pos(-dp.x, dp.y)
-        r2 = p2 + Pos(-dp.x, dp.y) 
+        r1 = p1 + dp
+        r2 = p2 + dp
         if r1 in T and r2 in T:
 
             s = sorted([p1, p2, r1, r2], key=attrgetter('y'))
             s = sorted(s, key=attrgetter('x'))
             key = ",".join(str(x) for x in s)
-            #print("key", key)
+
             if key in keys:
                 continue
             keys.add(key)
 
-            #print("found", p1, p2, r1, r2)
             problem2 += 1
 
-print(keys)
 print(problem1)
-# 4188: That's not the right answer; your answer is too high.
 print(problem2)
 
