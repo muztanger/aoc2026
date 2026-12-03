@@ -1,10 +1,13 @@
-import sys
 import math
+import sys
+import time
 from collections import defaultdict, Counter
 from operator import attrgetter
 D = sys.stdin.read()
 problem1 = 0
 problem2 = 0
+
+start = time.time()
 
 class Pos:
 
@@ -102,6 +105,11 @@ for p1 in T:
 
             problem2 += 1
 
+end = time.time()
+
 print(problem1)
 print(problem2)
 
+print()
+print("Time Consumed")
+print("% s seconds" % (end - start))
