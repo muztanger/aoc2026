@@ -1,7 +1,6 @@
-import re
 import sys
 import time
-from collections import defaultdict, Counter, deque
+from collections import Counter
 D = sys.stdin.read()
 p1 = 0
 p2 = 0
@@ -10,11 +9,12 @@ start = time.time()
 
 def min_length(barcode):
     for length in range(1, len(barcode) + 1):
+
         all_match = True
-        for i in range(0, length):
+        for i in range(length):
             subcode = barcode[i::length] 
             counts = Counter(subcode)
-            # print(subcode, counts)
+
             if len(counts) > 2:
                 all_match = False
                 break
@@ -25,7 +25,7 @@ def min_length(barcode):
         if all_match:
             return length
 
-    raise Exception("no solution found!")
+    assert False
 
 for line in D.splitlines():
     barcode = line.strip()
