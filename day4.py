@@ -5,64 +5,41 @@ D = sys.stdin.read()
 p1 = 0
 p2 = 0
 
-def match(instruction, barcode):
-    #print("-->", instruction, barcode)
-    n = len(instruction) - len(barcode) % len(instruction) 
-    barcode = barcode + instruction[-n:]
-    instruction = instruction * (len(barcode) // len(instruction))
-    m = re.match("^" + barcode + "$", instruction)
-    #print(instruction, barcode, m)
-    return m
-        
-barcodes = """rgbrgbrgbr
-?rv
-o??v???y
-??bg?v??
-??b?????
-???
-roybv""".split()
+def min_length(barcode):
+    q = deque([1])
+    while len(q) > 0:
+        length = q.pop()
 
-instructions = """rgb
-vr
-ovyvo
-bvbg
-b
-r
-ray""".split()
-
-#for i, barcode in enumerate(barcodes):
-#    match(instructions[i], barcode.replace('?', '.'))
+        if length > len(barcode):
+            print("NOT FOUND")
+            break
     
-colors = "roygbv"
+        all_match = True
+        for i in range(0, length):
+            subcode = barcode[i::length] 
+            counts = Counter(subcode)
+            # print(subcode, counts)
+            if len(counts) > 2:
+                all_match = False
+                break
+            if len(counts) == 2 and not '.' in counts:
+                all_match = False
+                break
+         
+        if all_match:
+            return length
+
+        # if we found nothing to push try with longer instruction
+        q.append(length + 1)
+
+
 for line in D.splitlines():
     barcode = line.strip().replace('?', '.')
-    
-    # find instruction
-    if barcode[0] == '.':
-        q = deque(str(c) for c in colors)
-    else:
-        q = deque(str(barcode[0]))
+    length = min_length(barcode)
+    p1 += length
 
-    while len(q) > 0:
-        instruction = q.popleft()
-        #print("instruction:", instruction)
-
-        if len(instruction) > len(barcode):
-            break
-    
-        if match(instruction, barcode):
-            p1 += len(instruction)
-            #print('FOUND MATCH')
-            break
-
-        if barcode[len(instruction) % len(barcode)] == '.':
-            for c in colors:
-                q.append(instruction + c)
-        else:
-            q.append(instruction + barcode[len(instruction) % len(barcode)])
-
-
+p2 = min_length("".join(D.splitlines()).strip().replace('?', '.'))
 
 print(p1)
-#print(p2)
+print(p2)
 
