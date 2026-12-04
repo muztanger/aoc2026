@@ -12,7 +12,7 @@ Back to the olden days
 | 1   | :star: :star: | 1 ms |
 | 2   | :star: :star: | 3058 ms |
 | 3   | :star: :star: | 2317 ms|
-| 4   | | |
+| 4   | :star: :star: | 18 ms |
 | 5   | | |
 | 6   | | |
 | 7   | | |

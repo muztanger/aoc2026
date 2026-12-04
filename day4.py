@@ -1,9 +1,12 @@
 import re
 import sys
+import time
 from collections import defaultdict, Counter, deque
 D = sys.stdin.read()
 p1 = 0
 p2 = 0
+
+start = time.time()
 
 def min_length(barcode):
     for length in range(1, len(barcode) + 1):
@@ -33,6 +36,11 @@ for line in D.splitlines():
 
 p2 = min_length("".join(D.splitlines()).strip())
 
+end = time.time()
+
 print(p1)
 print(p2)
 
+print()
+print("Time Consumed")
+print("% s seconds" % (end - start))
