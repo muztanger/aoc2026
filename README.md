@@ -1,4 +1,4 @@
-# aoc2026
+# Advent of Code 2026
 
 This year I am doing Advent of Code in Python written in vim.
 
