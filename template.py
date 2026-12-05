@@ -1,10 +1,22 @@
 import sys
-from collections import defaultdict, Counter
+import time
+from collections import defaultdict, Counter, deque
+
 D = sys.stdin.read()
-p1 = 0
-p2 = 0
+
+start = time.time()
+
+problem1 = 0
+problem2 = 0
 for line in D.splitlines():
     pass
-print(p1)
-#print(p2)
 
+end = time.time()
+
+print(problem1)
+#print(problem2)
+
+
+print()
+print("Time Consumed")
+print("% s ms" % (int((end - start) * 1000)))
