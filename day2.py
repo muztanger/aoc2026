@@ -1,3 +1,4 @@
+#!/usr/bin/env pypy3
 import sys
 import time
 
@@ -44,7 +45,7 @@ while len(q) > 0:
 
     mem[jumps] = max(mem[jumps], total)
 
-    if counts.total() == 0:
+    if sum(counts.values()) == 0:
         continue
 
     for c in colors:

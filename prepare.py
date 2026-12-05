@@ -1,8 +1,9 @@
 #!/usr/bin/python3
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, copymode
 from sys import argv
 from urllib.request import Request, urlopen
+import os
 
 day = argv[1]
 
@@ -37,6 +38,7 @@ if not template_file.is_file():
 if not day_file.is_file():
     print(template_file, "->", day_file)
     copyfile(template_file, day_file)
+    copymode(template_file, day_file)
 else:
     print(f"Day file {day_file} already exist")
     exit
