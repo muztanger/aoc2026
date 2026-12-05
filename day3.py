@@ -3,51 +3,12 @@ import sys
 import time
 from collections import defaultdict, Counter
 from operator import attrgetter
+from common.positions import Pos
 D = sys.stdin.read()
 problem1 = 0
 problem2 = 0
 
 start = time.time()
-
-class Pos:
-
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y
-    
-    def __add__(self, other):
-        return Pos(self.x + other.x, self.y + other.y)
-
-    def __sub__(self, other):
-        return Pos(self.x - other.x, self.y - other.y)
-
-    def __abs__(self):
-        return Pos(abs(self.x), abs(self.y))
-
-    def switch(self):
-        return Pos(self.y, self.x)
-
-    def manhattan(self, other):
-        return abs(self.x - other.x) + abs(self.y - other.y)
-
-    def dist(self, other):
-        return math.dist([self.x, self.y], [other.x, other.y])
-
-    def __str__(self):
-        return f"({self.x}, {self.y})"
-
-    def __eq__(self, other):
-        return self.x == other.x and self.y == other.y
-
-    def __hash__(self):
-        return hash(str(self))
-
-    def __lt__(self, other):
-        if self.x < other.x:
-            return True
-        if self.y < other.y:
-            return True
-        return False
 
 T = set()
 y = 0
