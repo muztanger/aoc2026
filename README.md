@@ -10,8 +10,8 @@ Back to the olden days
 | Day | Finished      | Execution time |
 |-----|---------------|----------------|
 | 1   | :star: :star: | 1 ms |
-| 2   | :star: :star: | 3058 ms |
-| 3   | :star: :star: | 2317 ms|
+| 2   | :star: :star: | 1288 ms |
+| 3   | :star: :star: | 271 ms|
 | 4   | :star: :star: | 18 ms |
 | 5   | :star: :star: | 28 ms |
 | 6   | | |

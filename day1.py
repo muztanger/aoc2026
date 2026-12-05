@@ -23,6 +23,6 @@ print(p1)
 print(p2)
 
 print()
-print("Time consumed")
-print("% s seconds" % (end - start))
+print("Time Consumed")
+print("% s ms" % (int((end - start) * 1000)))
 

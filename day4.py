@@ -42,4 +42,5 @@ print(p2)
 
 print()
 print("Time Consumed")
-print("% s seconds" % (end - start))
+print("% s ms" % (int((end - start) * 1000)))
+
