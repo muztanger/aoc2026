@@ -1,8 +1,12 @@
 import sys
+import time
 from collections import deque
 D = sys.stdin.read()
 p1 = 0
 p2 = 0
+
+start = time.time()
+
 instructionsString = D.strip().split()
 
 def append(display, x, y):
@@ -91,6 +95,11 @@ while len(q) > 0:
             numbers.add(y)
             q.append(y)
 
+end = time.time()
+
 print("Problem 1:", p1)
 print("Problem 2:", sum(numbers))
 
+print()
+print("Time Consumed")
+print("% s ms" % (int((end - start) * 1000)))
