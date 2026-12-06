@@ -38,3 +38,6 @@ class Pos:
             return True
         return False
 
+    def __copy__(self):
+        return Pos(self.x, self.y)
+
