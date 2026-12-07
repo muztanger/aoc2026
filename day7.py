@@ -1,0 +1,75 @@
+#!/usr/bin/env pypy3
+import sys
+import time
+from collections import defaultdict, Counter, deque
+from common.positions import Pos
+
+D = sys.stdin.read()
+
+start = time.time()
+
+problem1 = 0
+problem2 = 0
+
+N=len(D.splitlines())
+
+#A is at 10606,13707
+#B is +17,-161 from A
+#C is -91,+60 from D
+#E is at 10379,13888
+#G is +0,-0 from H
+#SHOVEL is between F and C
+#F is at 9960,13817
+#D is between E and B
+
+class Rule:
+    def __init__(self, op, key, pos, other1=None, other2=None):
+        self.op = op
+        self.key = key
+        self.pos = pos
+        self.other1 = other1
+        self.other2 = other2
+
+    @classmethod
+    def from_line(Rule, line):
+        split = line.split()
+        if 'at' in line:
+            key = split[0]
+            pos = Pos.from_str(split[3])
+            return Rule('at', key, pos)
+
+        if 'from' in line:
+            key = split[0]
+            dp = Pos.from_str(split[2])
+            other = split[4]
+
+            return Rule('from', key, dp, other)
+
+        elif 'between' in line:
+            key = split[0]
+            o1 = split[3]
+            o2 = split[5]
+            return Rule('between', key, None, o1, o2)
+
+    def __str__(self):
+        return f"{self.key} is {self.op} {self.pos} {self.other1} {self.other2}"
+
+
+rules = []
+for line in D.splitlines():
+    split = line.split()
+    key = split[0]
+    rules.append(Rule.from_line(line))
+
+for rule in rules:
+    print(rule)
+
+end = time.time()
+
+print(problem1)
+#print(problem2)
+
+
+print()
+print("Time Consumed")
+print("% s ms" % (int((end - start) * 1000)))

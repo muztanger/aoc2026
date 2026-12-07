@@ -41,3 +41,10 @@ class Pos:
     def __copy__(self):
         return Pos(self.x, self.y)
 
+    @classmethod
+    def from_str(Pos, value):
+        #123,456
+        #+23,-98
+        split = [int(x.replace("+", "")) for x in value.split(',')]
+        return Pos(split[0], split[1])
+
