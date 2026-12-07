@@ -22,7 +22,13 @@ class Pos:
     def dist(self, other):
         return math.dist([self.x, self.y], [other.x, other.y])
 
+    def midpoint(self, other):
+        return Pos((self.x + other.x) / 2, (self.y + other.y) / 2)
+
     def __str__(self):
+        return f"({self.x}, {self.y})"
+
+    def __repr__(self):
         return f"({self.x}, {self.y})"
 
     def __eq__(self, other):

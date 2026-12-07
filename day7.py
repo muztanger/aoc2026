@@ -54,6 +54,8 @@ class Rule:
     def __str__(self):
         return f"{self.key} is {self.op} {self.pos} {self.other1} {self.other2}"
 
+    def __repr__(self):
+        return self.__str__()
 
 rules = []
 for line in D.splitlines():
@@ -61,8 +63,35 @@ for line in D.splitlines():
     key = split[0]
     rules.append(Rule.from_line(line))
 
+print(len(rules))
+
+found = {}
 for rule in rules:
-    print(rule)
+    if rule.op == "at":
+        found[rule.key] = rule.pos
+        rules.remove(rule)
+
+print(len(rules), len(found))
+        
+
+def find(key):
+
+    while not key in found:
+        for rule in rules:
+            if rule.key == key:
+                if rule.op == 'from':
+                    other = find(rule.other1)
+                    dp = rule.pos
+                    found[key] = other + dp
+                elif rule.op == 'between':
+                    o1 = find(rule.other1)
+                    o2 = find(rule.other2)
+                    found[key] = o1.midpoint(o2)
+
+    return found[key]
+    
+
+problem1 = find("SHOVEL")
 
 end = time.time()
 
