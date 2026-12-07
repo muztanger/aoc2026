@@ -72,7 +72,6 @@ found = {}
 for rule in rules:
     if rule.op == "at":
         found[rule.key] = rule.pos
-        #rules.remove(rule)
 
 print(len(rules), len(found))
         
@@ -110,6 +109,9 @@ problem1 = find("SHOVEL")
 end = time.time()
 
 print(problem1)
+
+# TODO Find all positions
+# TODO Find a large visual X
 #print(problem2)
 
 
