@@ -34,7 +34,10 @@ class Rule:
     def from_line(Rule, line):
         split = line.split()
         if 'at' in line:
+
             key = split[0]
+            if 'VMMCHR' in line:
+                print('here', "key:", key)
             pos = Pos.from_str(split[3])
             return Rule('at', key, pos)
 
@@ -69,13 +72,16 @@ found = {}
 for rule in rules:
     if rule.op == "at":
         found[rule.key] = rule.pos
-        rules.remove(rule)
+        #rules.remove(rule)
 
 print(len(rules), len(found))
         
 
-def find(key):
+print(found['VMMCHR'])
 
+def find(key):
+    print("find", key)
+    i = 0
     while not key in found:
         for rule in rules:
             if rule.key == key:
@@ -87,6 +93,14 @@ def find(key):
                     o1 = find(rule.other1)
                     o2 = find(rule.other2)
                     found[key] = o1.midpoint(o2)
+        i += 1
+
+        if i % 100 == 0:
+            print("Loops:", i)
+
+        if i > 1000:
+            print("no convergence")
+            assert False
 
     return found[key]
     
