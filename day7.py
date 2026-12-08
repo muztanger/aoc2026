@@ -1,6 +1,7 @@
 #!/usr/bin/env pypy3
 import sys
 import time
+import random
 from collections import defaultdict, Counter, deque
 from common.positions import Pos
 
@@ -12,6 +13,7 @@ problem1 = 0
 problem2 = 0
 
 N=len(D.splitlines())
+keys = set()
 
 #A is at 10606,13707
 #B is +17,-161 from A
@@ -45,13 +47,16 @@ class Rule:
             key = split[0]
             dp = Pos.from_str(split[2])
             other = split[4]
+            keys.add(other)
 
             return Rule('from', key, dp, other)
 
         elif 'between' in line:
             key = split[0]
             o1 = split[3]
+            keys.add(o1)
             o2 = split[5]
+            keys.add(o2)
             return Rule('between', key, None, o1, o2)
 
     def __str__(self):
@@ -64,6 +69,7 @@ rules = []
 for line in D.splitlines():
     split = line.split()
     key = split[0]
+    keys.add(key)
     rules.append(Rule.from_line(line))
 
 print(len(rules))
@@ -86,34 +92,61 @@ def find(key):
             if rule.key == key:
                 if rule.op == 'from':
                     other = find(rule.other1)
+                    if not other:
+                        return None
                     dp = rule.pos
                     found[key] = other + dp
                 elif rule.op == 'between':
                     o1 = find(rule.other1)
                     o2 = find(rule.other2)
+                    if not o1 or not o2:
+                        return None
                     found[key] = o1.midpoint(o2)
         i += 1
 
         if i % 100 == 0:
-            print("Loops:", i)
+            #print("Loops:", i)
+            pass
 
-        if i > 1000:
-            print("no convergence")
-            assert False
+        if i > 100000:
+            print("no convergence for", key)
+            return None
+            #assert False
+
+    if key in keys:
+        keys.remove(key)
 
     return found[key]
     
 
 problem1 = find("SHOVEL")
 
-end = time.time()
-
 print(problem1)
 
-# TODO Find all positions
-# TODO Find a large visual X
-#print(problem2)
+print(keys)
 
+print("keys len", len(keys), " found len", len(found))
+keys = keys - set(found.keys())
+print("keys len after", len(keys))
+
+for i in range(10000):
+    print("i:", i, "len(keys)", len(keys))
+    ks = [k for k in keys]
+    random.shuffle(ks)
+    for key in ks:
+        if not key:
+            continue
+        result = find(key)
+        if key in keys:
+            keys.remove(key)
+        print("keys:", len(keys), "found:", len(found))
+
+print("found after: ", len(found))
+
+print(found)
+# TODO Find a large visual X
+print(problem2)
+end = time.time()
 
 print()
 print("Time Consumed")
