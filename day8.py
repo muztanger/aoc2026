@@ -30,13 +30,54 @@ while len(seed) < start + length + 1:
     i += 1
 
 start -= 1
-print(len(seed), start, length)
 password = seed[start:start + length]
 print("password", password)
 
+# oh no! the start is a lot further away!
+print("problem 2")
+seed = lines[0].split()[1].strip()
+start = int(lines[1].split(':')[1].strip()) # + 100000000000000
+length = int(lines[2].split(':')[1].strip())
+print(seed, start, length)
+
+def copies_and_start(index):
+    i = len(seed)
+    k = 1
+    while i < index:
+        i += k
+        k += 1
+    return (k, i)
+
+# Let's go backwards!
+index = start
+while index > len(seed):
+    # where did i come from?
+    # i was copied from the last substr in reversed order
+
+    # find how many times a copy was done to go to i
+    (c, s) = copies_and_start(index)
+    print("index:", index, "copies:", c, "start:", s)
+
+    # 60
+    # 59->60
+    # 41->59
+    # 40->41
+    # 26
+
+
+
+
+
+
+
+
+
+
+print(i, j, k)
+
+
 end_time = time.time()
 
-print(problem1)
 #print(problem2)
 
 
