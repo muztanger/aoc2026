@@ -66,12 +66,11 @@ def can_connect(p, dp, connections):
     return False
 
 
-grace = 10000000 # I am missing something but this works...
 is_changed = True
 while is_changed:
+    is_changed = False
     for p in GB.get_positions():
         c = G[p.y][p.x]
-        is_changed = False
         if c == '.':
 
             o_r = is_obstructed(p, R, "|FL#")
@@ -129,10 +128,6 @@ while is_changed:
                 elif not c_l and c_u and not c_r and c_d:
                     G[p.y][p.x] = '|'
                     is_changed = True
-
-        if not is_changed and grace > 0:
-            is_changed = True
-            grace -= 1
                 
 
 print_grid()
