@@ -1,5 +1,5 @@
 *.in
-*.ex
+*.ex*
 session.dat
 *.png
 
