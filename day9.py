@@ -53,6 +53,20 @@ def is_obstructed(p, dp, obstructions):
 
     return False
 
+def can_connect(p, dp, connections):
+    pn = p + dp
+
+    if not GB.contains(pn):
+       return False
+    else:
+       pnc = G[pn.y][pn.x]
+       if pnc in connections:
+           return True
+
+    return False
+
+
+grace = 10000000 # I am missing something but this works...
 is_changed = True
 while is_changed:
     for p in GB.get_positions():
@@ -60,10 +74,10 @@ while is_changed:
         is_changed = False
         if c == '.':
 
-            o_r = is_obstructed(p, R, "|FL")
-            o_d = is_obstructed(p, D, "-F7")
-            o_l = is_obstructed(p, L, "|7J")
-            o_u = is_obstructed(p, U, "-LJ")
+            o_r = is_obstructed(p, R, "|FL#")
+            o_d = is_obstructed(p, D, "-F7#")
+            o_l = is_obstructed(p, L, "|7J#")
+            o_u = is_obstructed(p, U, "-LJ#")
 
             if o_l and o_u and not o_r and not o_d:
                 G[p.y][p.x] = 'F'
@@ -84,8 +98,63 @@ while is_changed:
                 G[p.y][p.x] = '-'
                 is_changed = True
 
+            if p == Pos(4, 2):
+                rr = p + R
+                print_grid()
+                print("c_r", G[rr.y][rr.x])
+
+            if not is_changed:
+                c_r = can_connect(p, R, "-7J")
+                c_d = can_connect(p, D, "|LJ")
+                c_l = can_connect(p, L, "-FL")
+                c_u = can_connect(p, U, "|F7")
+                if p == Pos(4, 2):
+                    print("c", c, "r", c_r, "d", c_d, "l", c_l, "u", c_u)
+
+                if c_l and c_u and not c_r and not c_d:
+                    G[p.y][p.x] = 'J'
+                    is_changed = True
+                elif not c_l and c_u and c_r and not c_d:
+                    G[p.y][p.x] = 'L'
+                    is_changed = True
+                elif not c_l and not c_u and c_r and c_d:
+                    G[p.y][p.x] = 'F'
+                    is_changed = True
+                elif c_l and not c_u and not c_r and c_d:
+                    G[p.y][p.x] = '7'
+                    is_changed = True
+                elif c_l and not c_u and c_r and not c_d:
+                    G[p.y][p.x] = '-'
+                    is_changed = True
+                elif not c_l and c_u and not c_r and c_d:
+                    G[p.y][p.x] = '|'
+                    is_changed = True
+
+        if not is_changed and grace > 0:
+            is_changed = True
+            grace -= 1
+                
 
 print_grid()
+
+print_time = {
+    '|': 2,
+    '-': 3,
+    'F': 5,
+    '7': 7,
+    'L': 11,
+    'J': 13
+}
+
+# position factor
+def position_factor(p):
+    return 1 + p.y + 1000 * p.x
+
+for p in GB.get_positions():
+    c = G[p.y][p.x]
+    if c in print_time:
+        problem1 += print_time[c] * position_factor(p)
+
 
 end = time.time()
 
