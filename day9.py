@@ -28,12 +28,10 @@ for line in D.splitlines():
         G.append([c for c in line])
 
 GB = Box(len(G[0]), len(G))
-print(GB)
 
 def print_grid():
     for line in G:
         print(''.join(line))
-
 
 R = Pos(1, 0)
 D = Pos(0, 1)
@@ -97,18 +95,11 @@ while is_changed:
                 G[p.y][p.x] = '-'
                 is_changed = True
 
-            if p == Pos(4, 2):
-                rr = p + R
-                print_grid()
-                print("c_r", G[rr.y][rr.x])
-
             if not is_changed:
                 c_r = can_connect(p, R, "-7J")
                 c_d = can_connect(p, D, "|LJ")
                 c_l = can_connect(p, L, "-FL")
                 c_u = can_connect(p, U, "|F7")
-                if p == Pos(4, 2):
-                    print("c", c, "r", c_r, "d", c_d, "l", c_l, "u", c_u)
 
                 if c_l and c_u and not c_r and not c_d:
                     G[p.y][p.x] = 'J'
