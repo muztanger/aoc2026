@@ -54,3 +54,29 @@ class Pos:
         split = [int(x.replace("+", "")) for x in value.split(',')]
         return Pos(split[0], split[1])
 
+class Box:
+
+    def __init__(self, width, height):
+        assert width > 0
+        assert height > 0
+
+        self.min = Pos(0,0)
+        self.max = Pos(width - 1, height - 1)
+
+    def __str__(self):
+        return f"[{self.min}, {self.max}]"
+
+    def __repr__(self):
+        return self.__str__()
+
+    def contains(self, pos):
+        return (pos.x >= self.min.x 
+                and pos.x <= self.max.x 
+                and pos.y >= self.min.y 
+                and pos.y <= self.max.y)
+
+    def get_positions(self):
+        for y in range(self.min.y, self.max.y + 1):
+            for x in range(self.min.x, self.max.x + 1):
+                yield Pos(x, y)
+
