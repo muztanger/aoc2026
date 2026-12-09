@@ -34,25 +34,58 @@ def print_grid():
     for line in G:
         print(''.join(line))
 
+
 R = Pos(1, 0)
 D = Pos(0, 1)
 L = Pos(-1, 0)
 U = Pos(0, -1)
 dirs = [R, D, L, U]
-for p in GB.get_positions():
-    c = G[p.y][p.x]
-    if c == '.':
 
-        # check right
-        pr = p + R
-        obstructed = False
-        if not GB.contains(pr):
-           obstructed = True
-        else:
-           prc = G[pr.y][pr.x]
-           if prc == '|' or prc == 'F' or prc == 'L':
-               obstructed = True
+def is_obstructed(p, dp, obstructions):
+    pn = p + dp
 
+    if not GB.contains(pn):
+       return True
+    else:
+       pnc = G[pn.y][pn.x]
+       if pnc in obstructions:
+           return True
+
+    return False
+
+is_changed = True
+while is_changed:
+    for p in GB.get_positions():
+        c = G[p.y][p.x]
+        is_changed = False
+        if c == '.':
+
+            o_r = is_obstructed(p, R, "|FL")
+            o_d = is_obstructed(p, D, "-F7")
+            o_l = is_obstructed(p, L, "|7J")
+            o_u = is_obstructed(p, U, "-LJ")
+
+            if o_l and o_u and not o_r and not o_d:
+                G[p.y][p.x] = 'F'
+                is_changed = True
+            elif not o_l and o_u and o_r and not o_d:
+                G[p.y][p.x] = '7'
+                is_changed = True
+            elif not o_l and not o_u and o_r and o_d:
+                G[p.y][p.x] = 'J'
+                is_changed = True
+            elif o_l and not o_u and not o_r and o_d:
+                G[p.y][p.x] = 'L'
+                is_changed = True
+            elif o_l and not o_u and o_r and not o_d:
+                G[p.y][p.x] = '|'
+                is_changed = True
+            elif not o_l and o_u and not o_r and o_d:
+                G[p.y][p.x] = '-'
+                is_changed = True
+
+
+print_grid()
 
 end = time.time()
 
