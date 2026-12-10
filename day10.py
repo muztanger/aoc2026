@@ -8,19 +8,44 @@ D = sys.stdin.read()
 
 start = time.time()
 
-problem1 = 0
+problem1 = 1
 problem2 = 0
 
+for region in D.split('\n\n')
+
 G = []
-for line in D.splitlines():
+x_max = 0
+y_max = 0
+for line in region.splitlines():
     if line:
         G.append([c for c in line])
+        x_max = max(len(line), x_max)
+        y_max += 1
 
-GB = Box(len(G[0]), len(G))
+for y in range(y_max):
+    line = G[y]
+    if len(line) < x_max:
+        line = line + ['.'] * (x_max - len(line))
+    G[y] = line
 
-def print_grid():
-    for line in G:
-        print(''.join(line))
+
+GB = Box(x_max, len(G))
+
+def print_grid(p=None):
+    if not p:
+        for line in G:
+            print(''.join(line))
+    else:
+        for y, line in enumerate(G):
+            to_print = []
+            for x, c in enumerate(line):
+                if p == Pos(x, y):
+                    to_print.append('R')
+                else:
+                    to_print.append(c)
+            print(''.join(to_print))
+
+
 
 R = Pos(1, 0)
 D = Pos(0, 1)
@@ -34,21 +59,22 @@ robots = [p for p in GB.get_positions() if G[p.y][p.x] == '@']
 special_robot = Pos(17, 15)
 
 def search(r):
-    Q = deque([(r + dp, dp, 1) for dp in dirs])
+    Q = deque([(r + dp, dp, 1) for dp in dirs if GB.contains(r + dp)])
+    is_trace_robot = (r == special_robot)
     costs = {}
     min_cost = 1000000000000000000000
     is_found = False
     while len(Q) > 0:
         p, dp, cost = Q.pop()
-
-        if not GB.contains(p):
-            continue
-
+        assert GB.contains(p)
         c = G[p.y][p.x]
 
-        if r == special_robot:
-            print_grid()
-            print("p", p, "dp", dp, "cost", cost, "c", c)
+        if is_trace_robot:
+            print_grid(p)
+            print("p", p, "dp", dp, "cost", cost, "c", c, "found cost?", (p, dp) in costs)
+
+        if c in "#@":
+            continue
 
         if (p, dp) in costs:
             if costs[(p, dp)] < cost:
@@ -59,11 +85,18 @@ def search(r):
         if c == 'S': # TODO check "my shelter"
             min_cost = min(cost, min_cost)
             is_found = True
-        elif c in "#@":
-            continue
         elif c == '.':
+            if is_trace_robot:
+                print("this", (c, p, dp, cost), dirs)
             for dpp in dirs:
-                Q.append((p + dpp, dpp, cost + 1))
+                np = p + dpp
+                if not GB.contains(np):
+                    continue
+
+                next = (np, dpp, cost + 1)
+                if is_trace_robot:
+                    print("next:", next)
+                Q.append(next)
         else:
             print("Didnt think of character: ", c)
             assert False
@@ -76,7 +109,7 @@ def search(r):
 
 print_grid()
 for r in robots:
-    problem1 += search(r)
+    problem1 *= search(r)
     print(problem1)
 
 
