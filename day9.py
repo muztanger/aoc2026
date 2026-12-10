@@ -11,17 +11,6 @@ start = time.time()
 problem1 = 0
 problem2 = 0
 
-# - # is an obstruction; no traces can pass through this tile.
-# - . is a damaged trace. A trace clearly was supposed to be here, but you can't tell what shape it needs to be.
-# - | is a vertical trace. It connects to the tiles above and below it.
-# - - is a horizontal trace. It connects to its left and right.
-# - The last four types of tiles are all corner-shaped traces:
-#  
-#     - F connects to the tile below it and the tile to the right.
-#     - 7 connects to the tile below it and the tile to the left.
-#     - L connects to the tile above it and the tile to the right.
-#     - J connects to the tile above it and the tile to the left.
-
 G = []
 for line in D.splitlines():
     if line:
@@ -141,10 +130,89 @@ for p in GB.get_positions():
     if c in print_time:
         problem1 += print_time[c] * position_factor(p)
 
+print(problem1)
+
+# Problem 2
+
+def closed_loop():
+    for p in GB.get_positions():
+        c = G[p.y][p.x]
+
+        c_r = can_connect(p, R, "-7J")
+        c_d = can_connect(p, D, "|LJ")
+        c_l = can_connect(p, L, "-FL")
+        c_u = can_connect(p, U, "|F7")
+
+        if c == '|' and not (c_u and c_d):
+            return False
+
+        if c == '-' and not (c_r and c_l):
+            return False
+
+        if c == 'F' and not (c_d and c_r):
+            return False
+
+        if c == '7' and not (c_l and c_d):
+            return False
+
+        if c == 'L' and not (c_u and c_r):
+            return False
+
+        if c == 'J' and not (c_u and c_l):
+            return False
+
+    return True
+
+# - # is an obstruction; no traces can pass through this tile.
+# - . is a damaged trace. A trace clearly was supposed to be here, but you can't tell what shape it needs to be.
+# - | is a vertical trace. It connects to the tiles above and below it.
+# - - is a horizontal trace. It connects to its left and right.
+# - The last four types of tiles are all corner-shaped traces:
+#  
+#     - F connects to the tile below it and the tile to the right.
+#     - 7 connects to the tile below it and the tile to the left.
+#     - L connects to the tile above it and the tile to the right.
+#     - J connects to the tile above it and the tile to the left.
+
+iterations = 0
+start_points = set(p for p in GB.get_positions() if G[p.y][p.x] == '.')
+
+visited = set()
+
+Q = deque([(start_points.pop(), 0)])
+while len(Q) > 0 and not closed_loop():
+    p, d = Q.pop()
+    print("pd: ", p, d)
+
+    if (p, d) in visited:
+        continue
+
+    if not GB.contains(p):
+        continue
+
+    visited.add((p, d))
+
+    c = G[p.y][p.x]
+
+    if not c == '.':
+        continue
+
+    c_r = can_connect(p, R, "-7J")
+    c_d = can_connect(p, D, "|LJ")
+    c_l = can_connect(p, L, "-FL")
+    c_u = can_connect(p, U, "|F7")
+
+
+
+    iterations += 1
+    assert iterations < 10000
+
+
+print("closed_loop", closed_loop())
+
 
 end = time.time()
 
-print(problem1)
 #print(problem2)
 
 
