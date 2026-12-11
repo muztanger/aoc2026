@@ -64,7 +64,8 @@ for node in nodes.values():
 
 def is_spread():
     P = set()
-    for n in nodes:
+    for key in nodes:
+        n = nodes[key]
         if n.pos in P:
             return False
         P.add(n.pos)
