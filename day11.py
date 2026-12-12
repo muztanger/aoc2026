@@ -1,4 +1,5 @@
 #!/usr/bin/env pypy3
+import math
 import sys
 import time
 from collections import defaultdict, Counter, deque
@@ -140,13 +141,19 @@ computer.execute()
 problem1 = computer.acc
 print(computer)
 
+# ex: Computer(acc=3545 x=[-359, 4773] y=[460, 2385])
+# in: Computer(acc=8705065 x=[-148628029810197, 66075693801500] y=[-74702751494486, 49608100256171])
+
 # assuming only one range of numbers -> 2026
 a = -8701013
 b = -201823455159488 # below
 
+a = 660756938015000
+
 i = a
 check = computer.check_id(i)  
-step = 1024
+step = 1 << int(math.log2(a))
+print("step", step)
 while abs(step) > 0:
     i -= step
     check = computer.check_id(i) 
