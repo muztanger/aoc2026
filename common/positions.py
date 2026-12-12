@@ -63,11 +63,23 @@ class Box:
         self.min = Pos(0,0)
         self.max = Pos(width - 1, height - 1)
 
+    def __eq__(self, other):
+        return self.min == other.min and self.max == other.max
+
+    def __hash__(self):
+        return hash(str(self))
+
     def __str__(self):
         return f"[{self.min}, {self.max}]"
 
     def __repr__(self):
         return self.__str__()
+
+    def width(self):
+        return self.max.x - self.min.x + 1
+
+    def height(self):
+        return self.max.y - self.min.y + 1
 
     def contains(self, pos):
         return (pos.x >= self.min.x 
@@ -79,4 +91,22 @@ class Box:
         for y in range(self.min.y, self.max.y + 1):
             for x in range(self.min.x, self.max.x + 1):
                 yield Pos(x, y)
+
+    def get_border_positions(self):
+        # top
+        for x in range(self.min.x, self.max.x + 1):
+            yield Pos(x, self.min.y)
+
+        # left
+        for y in range(self.min.y + 1, self.max.y):
+            yield Pos(self.min.x, y)
+
+        # right
+        for y in range(self.min.y + 1, self.max.y):
+            yield Pos(self.max.x, y)
+
+        # bottom
+        for x in range(self.min.x, self.max.x + 1):
+            yield Pos(x, self.max.y)
+
 
