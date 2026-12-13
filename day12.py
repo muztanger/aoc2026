@@ -29,6 +29,62 @@ class Room:
             if self.mundane[p.y][p.x] == '.':
                 self.entrances.add(p)
 
+        self.costs = {}
+        # TODO find all minimal path lengths between pairs of entrances
+        for p1 in self.entrances:
+            for p2 in self.entrances:
+                if p1 == p2:
+                    continue
+                if (p1, p2) in self.costs:
+                    continue
+                self.costs[(p1, p2)] = self.search(p1, p2)
+                self.costs[(p2, p1)] = self.costs[(p1, p2)]
+
+        #print(self.costs)
+                
+
+    def search(self, p1, p2):
+        R = Pos(1, 0)
+        D = Pos(0, 1)
+        L = Pos(-1, 0)
+        U = Pos(0, -1)
+        dirs = [R, D, L, U]
+
+        assert self.mundane[p1.y][p1.x] == '.'
+        assert self.mundane[p2.y][p2.x] == '.'
+
+        total_cost = sys.maxsize
+        is_path_found = False
+
+        q = deque([(p1, 0)])
+        visited = {p1: 0}
+        while len(q) > 0:
+            p, cost = q.popleft()
+            
+            if p == p2:
+                total_cost = min(total_cost, cost)
+                is_path_found = True
+                continue
+
+            if p in visited and visited[p] < cost:
+                continue
+
+            visited[p] = cost
+
+            for dp in dirs:
+                pp = p + dp
+                if self.box.contains(pp):
+                    if self.mundane[pp.y][pp.x] == '.':
+                        q.append((pp, cost + 1))
+        
+        if not is_path_found:
+            return None
+
+        return total_cost
+
+
+
+
     def __str__(self):
         return f"Room '{self.name}'\n\n{self.mundane}\n\n{self.recursive}"
 
@@ -38,7 +94,7 @@ class Room:
     @classmethod
     def create(cls, room):
         split = list(map(lambda s: s.strip(), room.split('\n\n')))
-        print(split)
+        #print(split)
         name = split[0].split('"')[1]
         recursive = split[1].split('\n')
         mundane = split[2].split('\n')
@@ -58,7 +114,7 @@ for r in R:
     assert t_room.entrances == other.entrances
     assert t_room.box == other.box
 
-print(R)
+#print(R)
 
 end = time.time()
 
