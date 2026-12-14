@@ -2,6 +2,7 @@
 *.ex*
 session.dat
 *.png
+*.swp
 
 
 # Python

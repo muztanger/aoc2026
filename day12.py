@@ -12,11 +12,13 @@ problem1 = 0
 problem2 = 0
 
 class Room:
+
     def __init__(self, name, recursive, mundane):
         self.name = name
 
         x = len(mundane[0])
         y = len(mundane)
+        assert x == y
         self.box = Box(x, y)
 
         self.mundane = mundane
@@ -29,8 +31,19 @@ class Room:
             if self.mundane[p.y][p.x] == '.':
                 self.entrances.add(p)
 
+        self.left = Pos(0, y // 2)
+        assert left in self.entrances
+
+        self.top = Pos(x // 2, 0)
+        assert top in self.entrances
+
+        self.right = Pos(x - 1, y // 2)
+        assert right in self.entrances
+
+        self.down = Pos(x // 2, y - 1)
+        assert down in self.entrances
+
         self.costs = {}
-        # TODO find all minimal path lengths between pairs of entrances
         for p1 in self.entrances:
             for p2 in self.entrances:
                 if p1 == p2:
@@ -40,16 +53,10 @@ class Room:
                 self.costs[(p1, p2)] = self.search(p1, p2)
                 self.costs[(p2, p1)] = self.costs[(p1, p2)]
 
-        #print(self.costs)
-                
+        assert 12 == len(self.costs)
+
 
     def search(self, p1, p2):
-        R = Pos(1, 0)
-        D = Pos(0, 1)
-        L = Pos(-1, 0)
-        U = Pos(0, -1)
-        dirs = [R, D, L, U]
-
         assert self.mundane[p1.y][p1.x] == '.'
         assert self.mundane[p2.y][p2.x] == '.'
 
@@ -71,7 +78,7 @@ class Room:
 
             visited[p] = cost
 
-            for dp in dirs:
+            for dp in Pos.cardinal_directions():
                 pp = p + dp
                 if self.box.contains(pp):
                     if self.mundane[pp.y][pp.x] == '.':

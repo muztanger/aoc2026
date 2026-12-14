@@ -1,8 +1,57 @@
 class Pos:
 
+
     def __init__(self, x, y):
         self.x = x
         self.y = y
+
+    @classmethod
+    def zero(cls):
+        return cls(0, 0)
+
+    @classmethod
+    def east(cls):
+        return cls(1, 0)
+
+    @classmethod
+    def south(cls):
+        return cls(0, 1)
+
+    @classmethod
+    def west(cls):
+        return cls(-1, 0)
+
+    @classmethod
+    def north(cls):
+        return cls(0, -1)
+
+    @classmethod
+    def south_east(cls):
+        return cls.south() + cls.east()
+
+    @classmethod
+    def south_west(self):
+        return cls.south() + cls.west()
+
+    @classmethod
+    def north_west(cls):
+        return cls.north() + cls.west()
+
+    @classmethod
+    def north_east(cls):
+        return cls.north() + cls.east()
+
+    @classmethod
+    def cardinal_directions(cls):
+        return [cls.east(), cls.south(), cls.west(), cls.north()]
+
+    @classmethod
+    def compass_directions(cls):
+        return [cls.east(), cls.south_east(), cls.south(), cls.south_west(), cls.west(), cls.north_west(), cls.north(), cls.north_east()]
+        
+    @classmethod
+    def diagonals(cls):
+        return [cls.south_east(), cls.south_west(), cls.north_west(), cls.north_east()]
     
     def __add__(self, other):
         return Pos(self.x + other.x, self.y + other.y)
@@ -53,6 +102,8 @@ class Pos:
         #+23,-98
         split = [int(x.replace("+", "")) for x in value.split(',')]
         return Pos(split[0], split[1])
+
+
 
 class Box:
 
