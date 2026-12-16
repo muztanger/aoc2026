@@ -31,17 +31,17 @@ class Room:
             if self.mundane[p.y][p.x] == '.':
                 self.entrances.add(p)
 
-        self.left = Pos(0, y // 2)
+        left = Pos(0, y // 2)
         assert left in self.entrances
 
-        self.top = Pos(x // 2, 0)
+        top = Pos(x // 2, 0)
         assert top in self.entrances
 
-        self.right = Pos(x - 1, y // 2)
+        right = Pos(x - 1, y // 2)
         assert right in self.entrances
 
-        self.down = Pos(x // 2, y - 1)
-        assert down in self.entrances
+        bottom = Pos(x // 2, y - 1)
+        assert bottom in self.entrances
 
         self.costs = {}
         for p1 in self.entrances:
@@ -50,13 +50,32 @@ class Room:
                     continue
                 if (p1, p2) in self.costs:
                     continue
-                self.costs[(p1, p2)] = self.search(p1, p2)
+                self.costs[(p1, p2)] = self.mundane_search(p1, p2)
                 self.costs[(p2, p1)] = self.costs[(p1, p2)]
 
         assert 12 == len(self.costs)
 
+        self.in_out_cost = {
+                # (direction in, direction out)
+                (Pos.west(), Pos.south()): self.costs[(right, bottom)],
+                (Pos.west(), Pos.west()): self.costs[(right, left)],
+                (Pos.west(), Pos.north()): self.costs[(right, top)],
 
-    def search(self, p1, p2):
+                (Pos.north(), Pos.west()): self.costs[(bottom, left)],
+                (Pos.north(), Pos.north()): self.costs[(bottom, top)],
+                (Pos.north(), Pos.east()): self.costs[(bottom, right)],
+
+                (Pos.east(), Pos.north()): self.costs[(left, top)],
+                (Pos.east(), Pos.east()): self.costs[(left, right)],
+                (Pos.east(), Pos.south()): self.costs[(left, bottom)],
+
+                (Pos.south(), Pos.south()): self.costs[(top, bottom)],
+                (Pos.south(), Pos.east()): self.costs[(top, right)],
+                (Pos.south(), Pos.west()): self.costs[(top, left)],
+            } 
+
+
+    def mundane_search(self, p1, p2):
         assert self.mundane[p1.y][p1.x] == '.'
         assert self.mundane[p2.y][p2.x] == '.'
 
@@ -88,6 +107,42 @@ class Room:
             return None
 
         return total_cost
+
+    mem = {}
+    def recursive_search(self, p1, p2, rooms, level):
+        assert self.box.contains(p1)
+        assert self.box.contains(p2)
+
+        # 92tt9
+        # 2929t
+        # TTt2T
+        # ttt29
+        # 99t9t
+
+        start = (p1, dp, 0, level) for dp in Pos.cardinal_directions() if self.box.contains(p1 + dp)
+
+        costs = {}
+        for p, dp, cost in start:
+            costs[p] = cost
+
+        Q = dequeue(start)
+
+        while len(dequeue) > 0:
+            p, d_in, cost = dequeue.pop()
+
+            if not (p, d_in) in costs:
+                costs[(p, d_in)] = cost
+
+            if cost > costs[(p, d_in)]:
+                continue
+
+            # if we are on the right border
+            if not self.box.contains(p + Pos.right()):
+                pass
+
+                 
+
+
 
 
 
