@@ -57,21 +57,21 @@ class Room:
 
         self.in_out_cost = {
                 # (direction in, direction out)
+                (Pos.east(), Pos.east()): self.costs[(left, right)],
+                (Pos.east(), Pos.south()): self.costs[(left, bottom)],
+                (Pos.east(), Pos.north()): self.costs[(left, top)],
+
+                (Pos.south(), Pos.east()): self.costs[(top, right)],
+                (Pos.south(), Pos.south()): self.costs[(top, bottom)],
+                (Pos.south(), Pos.west()): self.costs[(top, left)],
+
                 (Pos.west(), Pos.south()): self.costs[(right, bottom)],
                 (Pos.west(), Pos.west()): self.costs[(right, left)],
                 (Pos.west(), Pos.north()): self.costs[(right, top)],
 
+                (Pos.north(), Pos.east()): self.costs[(bottom, right)],
                 (Pos.north(), Pos.west()): self.costs[(bottom, left)],
                 (Pos.north(), Pos.north()): self.costs[(bottom, top)],
-                (Pos.north(), Pos.east()): self.costs[(bottom, right)],
-
-                (Pos.east(), Pos.north()): self.costs[(left, top)],
-                (Pos.east(), Pos.east()): self.costs[(left, right)],
-                (Pos.east(), Pos.south()): self.costs[(left, bottom)],
-
-                (Pos.south(), Pos.south()): self.costs[(top, bottom)],
-                (Pos.south(), Pos.east()): self.costs[(top, right)],
-                (Pos.south(), Pos.west()): self.costs[(top, left)],
             } 
 
 
@@ -108,10 +108,36 @@ class Room:
 
         return total_cost
 
-    mem = {}
-    def recursive_search(self, p1, p2, rooms, level):
+    def search_borders(self, rooms):
+        costs = {}
+	#                 (Pos.east(), Pos.east()): self.costs[(left, right)],
+	#                 (Pos.east(), Pos.south()): self.costs[(left, bottom)],
+	#                 (Pos.east(), Pos.north()): self.costs[(left, top)],
+	# 
+	#                 (Pos.south(), Pos.east()): self.costs[(top, right)],
+	#                 (Pos.south(), Pos.south()): self.costs[(top, bottom)],
+	#                 (Pos.south(), Pos.west()): self.costs[(top, left)],
+	# 
+	#                 (Pos.west(), Pos.south()): self.costs[(right, bottom)],
+	#                 (Pos.west(), Pos.west()): self.costs[(right, left)],
+	#                 (Pos.west(), Pos.north()): self.costs[(right, top)],
+	# 
+	#                 (Pos.north(), Pos.east()): self.costs[(bottom, right)],
+	#                 (Pos.north(), Pos.west()): self.costs[(bottom, left)],
+	#                 (Pos.north(), Pos.north()): self.costs[(bottom, top)],
+
+	# e e
+        # e s
+
+
+
+    def recursive_search_1(self, p1, p2, ):
+        pass
+
+    def recursive_search(self, p1, p2, levels, rooms):
         assert self.box.contains(p1)
         assert self.box.contains(p2)
+        print("recursive_search", p1, p2, levels)
 
         # 92tt9
         # 2929t
@@ -119,35 +145,58 @@ class Room:
         # ttt29
         # 99t9t
 
-        start = (p1, dp, 0, level) for dp in Pos.cardinal_directions() if self.box.contains(p1 + dp)
+        # Lets explode the levels!
+        n = self.box.width()
+        N = pow(n, levels + 1)
+        print(n, levels + 1, N)
 
-        costs = {}
-        for p, dp, cost in start:
-            costs[p] = cost
+        G = [[0] * N for _ in range(N)]
+        #print(len(G), len(G[0]), G)
+        nb = pow(n, levels)
+        print("nb:", nb)
 
-        Q = dequeue(start)
+        for y in range(n):
+            for x in range(n):
+                p = Pos(x * nb, y * nb)
+                self.explode(self.recursive[y][x], p, levels, rooms, G)
 
-        while len(dequeue) > 0:
-            p, d_in, cost = dequeue.pop()
+        for y in range(N):
+            line = ""
+            for x in range(N):
+                line += G[y][x]
+            print(line)
 
-            if not (p, d_in) in costs:
-                costs[(p, d_in)] = cost
-
-            if cost > costs[(p, d_in)]:
-                continue
-
-            # if we are on the right border
-            if not self.box.contains(p + Pos.right()):
-                pass
-
-                 
-
-
+        # Lets find paths!
+#         mem = {}
+#         start = (p1, dp, 0, level) for dp in Pos.cardinal_directions() if self.box.contains(p1 + dp)
+# 
+#         costs = {}
+#         for p, dp, cost in start:
+#             costs[p] = cost
+# 
+#         Q = dequeue(start)
+# 
+#         while len(dequeue) > 0:
+#             p, d_in, cost = dequeue.pop()
+# 
+#             if not (p, d_in) in costs:
+#                 costs[(p, d_in)] = cost
+# 
+#             if cost > costs[(p, d_in)]:
+#                 continue
+# 
+#             # if we are on the right border
+#             if not self.box.contains(p + Pos.right()):
+#                 pass
 
 
 
 
     def __str__(self):
+        rec_str = ""
+        # TODO print more pretty
+        #for _ in range(self.box.width()):
+            #rec_str = 
         return f"Room '{self.name}'\n\n{self.mundane}\n\n{self.recursive}"
 
     def __repr__(self):
@@ -176,6 +225,8 @@ for r in R:
     assert t_room.entrances == other.entrances
     assert t_room.box == other.box
 
+levels = 1
+t_room.recursive_search(Pos(0, 0), Pos(3, 3), levels, R)
 #print(R)
 
 end = time.time()

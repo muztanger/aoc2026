@@ -10,6 +10,10 @@ class Pos:
         return cls(0, 0)
 
     @classmethod
+    def unit(cls):
+        return cls(1, 1)
+
+    @classmethod
     def east(cls):
         return cls(1, 0)
 
@@ -143,21 +147,35 @@ class Box:
             for x in range(self.min.x, self.max.x + 1):
                 yield Pos(x, y)
 
-    def get_border_positions(self):
-        # top
+    def get_top_positions(self):
         for x in range(self.min.x, self.max.x + 1):
             yield Pos(x, self.min.y)
 
-        # left
+    def get_left_positions(self):
+        for y in range(self.min.y, self.max.y + 1):
+            yield Pos(self.min.x, y)
+
+    def get_right_positions(self):
+        for y in range(self.min.y, self.max.y + 1):
+            yield Pos(self.max.x, y)
+
+    def get_bottom_positions(self):
+        for x in range(self.min.x, self.max.x + 1):
+            yield Pos(x, self.max.y)
+
+    def get_border_positions(self):
+        for p in get_top_positions():
+            yield p
+
+        # left (excluding top and bottom)
         for y in range(self.min.y + 1, self.max.y):
             yield Pos(self.min.x, y)
 
-        # right
+        # right (excluding top and bottom)
         for y in range(self.min.y + 1, self.max.y):
             yield Pos(self.max.x, y)
 
-        # bottom
-        for x in range(self.min.x, self.max.x + 1):
-            yield Pos(x, self.max.y)
+        for p in self.get_bottom_positions():
+            yield p
 
 
