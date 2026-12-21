@@ -63,8 +63,14 @@ class Pos:
     def __sub__(self, other):
         return Pos(self.x - other.x, self.y - other.y)
 
+    def __neg__(self):
+        return Pos(-self.x, -self.y)
+
     def __abs__(self):
         return Pos(abs(self.x), abs(self.y))
+
+    def __mul__(self, other):
+        return Pos(self.x * other.x, self.y * other.y)
 
     def switch(self):
         return Pos(self.y, self.x)
